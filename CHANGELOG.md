@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Glassdoor tools now cost 2 credits per call.
+
 ## 0.1.0
 
 Initial release. Purpose-built Cursor plugin - 12 skills, 4 commands, 1 rule,

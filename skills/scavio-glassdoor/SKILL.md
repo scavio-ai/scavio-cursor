@@ -32,10 +32,10 @@ Get an API key at https://scavio.dev, then `export SCAVIO_API_KEY=...`. Base URL
 
 | Endpoint | Credits | Description |
 |---|---|---|
-| `POST /api/v1/glassdoor/companies` | 1 | Resolve a company name to an id |
-| `POST /api/v1/glassdoor/company` | 1 | A company profile |
-| `POST /api/v1/glassdoor/reviews` | 1 | Employee reviews |
-| `POST /api/v1/glassdoor/salaries` | 1 | Salary reports |
+| `POST /api/v1/glassdoor/companies` | 2 | Resolve a company name to an id |
+| `POST /api/v1/glassdoor/company` | 2 | A company profile |
+| `POST /api/v1/glassdoor/reviews` | 2 | Employee reviews |
+| `POST /api/v1/glassdoor/salaries` | 2 | Salary reports |
 
 ```bash
 curl -s -X POST https://api.scavio.dev/api/v1/glassdoor/companies \
@@ -48,7 +48,8 @@ curl -s -X POST https://api.scavio.dev/api/v1/glassdoor/companies \
 
 - Most calls need a Glassdoor company id. Resolve the name first rather than guessing.
 - Salary figures are self-reported and skew by seniority and location. Present them as ranges with their sample size, never as a single authoritative number.
-- Requests take 5-15 seconds. Set a client timeout of at least 30 seconds.
+- Requests typically take 3-7 seconds. Set a client timeout of at least 30 seconds.
+- Salaries can occasionally return a retryable 502 for some employers - retry once.
 - Never fabricate values. If a field is absent, say it is absent rather than filling it in.
 - `502` / `503` mean upstream is temporarily unavailable - wait a few seconds before retrying.
 - Full reference: https://scavio.dev/docs/glassdoor-companies
