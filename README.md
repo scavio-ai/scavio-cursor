@@ -1,6 +1,6 @@
-# Scavio for Grok Build (Cursor)
+# Scavio for Cursor
 
-Live web search and page reading for the agent in Grok Build (formerly Cursor)
+Live web search and page reading for the agent in Cursor
 and Grok Bot. Search Google and get the results as structured JSON, read any
 public page as clean markdown, list every URL of a docs site, read many pages
 at once, and look up a company's published contact details.
