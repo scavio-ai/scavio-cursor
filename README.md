@@ -1,97 +1,75 @@
-# Scavio for Cursor
+# Scavio for Grok Build (Cursor)
 
-Structured web data for Cursor's agent. One API key, 31 platforms, structured
-JSON rather than HTML you have to parse - search and page extraction, plus
-first-party data from commerce, social, travel, jobs, real-estate, app-store,
-software-review, ad-library and company-filing sources.
+Live web search and page reading for the agent in Grok Build (formerly Cursor)
+and Grok Bot. Search Google and get the results as structured JSON, read any
+public page as clean markdown, list every URL of a docs site, read many pages
+at once, and look up a company's published contact details.
+
+You sign in with your Scavio account in the browser. There is no API key to
+copy and nothing to export.
 
 ## Install
 
-```bash
-git clone https://github.com/scavio-ai/scavio-cursor.git
-ln -s "$PWD/scavio-cursor" ~/.cursor/plugins/local/scavio
+From the marketplace: open **Customize**, search for **Scavio**, click
+**Install**, then **Connect** on the `scavio` server and sign in.
+
+One-click MCP install link (server only, no skills):
+
+```
+cursor://anysphere.cursor-deeplink/mcp/install?name=scavio&config=eyJ1cmwiOiJodHRwczovL21jcC5zY2F2aW8uZGV2L2dyb2tidWlsZCJ9
 ```
 
-Get a key at [scavio.dev](https://scavio.dev), then export it **before starting
-Cursor**:
+Manual: add this to `~/.cursor/mcp.json`, then click **Connect** next to
+`scavio` in Customize.
 
-```bash
-export SCAVIO_API_KEY=sk_your_key_here
+```json
+{
+  "mcpServers": {
+    "scavio": { "url": "https://mcp.scavio.dev/grokbuild" }
+  }
+}
 ```
 
-On macOS a shell export does not reach an app launched from the Dock, so put it
-in your shell profile and restart Cursor. Then run **Developer: Reload Window**
-and check **Cursor Settings -> MCP** for the `scavio` server.
+To test this repo locally, copy it into `~/.cursor/plugins/local/scavio`
+(a copy, not a symlink to a folder outside it) and run **Developer: Reload
+Window**.
 
-Run `/setup` if you would rather be walked through it.
+## Tools
 
-## Components
+The server at `https://mcp.scavio.dev/grokbuild` serves 11 tools:
 
-### Skills
+| Tool | What it does |
+|:-----|:-------------|
+| `search_google` | Google results as JSON: organic results, AI Overview, related questions |
+| `extract_url` | One public page as markdown, text or HTML |
+| `map_website` | Every page URL of a site, filterable by keyword or path |
+| `batch_extract` | Read a list of URLs as one job |
+| `crawl_website` | Follow links from one URL and read the same site's pages |
+| `get_batch_status`, `get_crawl_status` | Check a job and page through its results |
+| `cancel_batch`, `cancel_crawl` | Stop a running job |
+| `company_enrich` | A company's published emails, phones, social profiles and founder |
+| `get_usage` | Plan, remaining credits and credits used this period (free) |
 
-| Skill | Covers |
-|:------|:-------|
-| `scavio-google` | Google SERP - organic, ads, knowledge graph, AI overview, PAA |
-| `scavio-extract` | Any URL to markdown, text, or HTML |
-| `scavio-amazon` | Product search, detail, and every seller offer on an ASIN |
-| `scavio-walmart` | Product search, detail, reviews, offers |
-| `scavio-ebay` | Live and SOLD listings - what buyers actually paid |
-| `scavio-target` | Search, category, product, reviews |
-| `scavio-homedepot` | Search, product, reviews |
-| `scavio-youtube` | Videos, channels, transcripts, comments |
-| `scavio-tiktok` | Videos, users, comments |
-| `scavio-tiktok-shop` | Shop products and sellers |
-| `scavio-instagram` | Posts, profiles, media |
-| `scavio-threads` | Profiles, posts, replies, comments |
-| `scavio-x` | Posts and profiles |
-| `scavio-kuaishou` | Profiles, videos, hashtag feeds, trending |
-| `scavio-reddit` | Posts, threaded comments, subreddits, user history |
-| `scavio-linkedin` | Profiles, companies, jobs |
-| `scavio-indeed` | Job search, postings, company reviews |
-| `scavio-glassdoor` | Company profiles, employee reviews, salaries |
-| `scavio-booking` | Hotel search, property detail, guest reviews |
-| `scavio-airbnb` | Listing search, detail, guest reviews |
-| `scavio-tripadvisor` | Hotels, restaurants, attractions, reviews |
-| `scavio-yelp` | Local business search, profiles, reviews |
-| `scavio-zillow` | Property search, detail, agent reviews |
-| `scavio-redfin` | Listing search, property detail, market stats |
-| `scavio-appstore` | App search, listings, user reviews |
-| `scavio-googleplay` | App search, listings, user reviews |
-| `scavio-g2` | Software search, profiles, verified reviews |
-| `scavio-capterra` | Software search, profiles, reviews |
-| `scavio-google-ads` | Google ad transparency - advertiser libraries, creatives |
-| `scavio-meta-ads` | Meta ad library - ads, advertisers, creatives |
-| `scavio-sec` | SEC EDGAR filings, XBRL facts, full-text search |
-| `scavio-companies-house` | UK company registration, officers, filing history |
-| `scavio-setup` | Key, MCP entry, and platform allowlist |
+## Skills, commands, rule
 
-### Commands
+| Component | Purpose |
+|:----------|:--------|
+| `scavio-web-search` skill | When and how to search, then read the result before relying on it |
+| `scavio-read-pages` skill | Picking between one page, a site map, a batch and a crawl |
+| `scavio-company-contacts` skill | Contact lookup that reports only what the site publishes |
+| `scavio-setup` skill | Sign-in, reconnecting, checking credits |
+| `/search`, `/read`, `/credits` | Shortcuts for the three common calls |
+| `scavio-live-web` rule | Look things up instead of answering from memory when the answer can change |
 
-| Command | Does |
-|:--------|:-----|
-| `/search` | Google search, summarized |
-| `/extract` | A page as clean markdown |
-| `/credits` | Current credit balance and usage |
-| `/setup` | Walk through connecting Scavio |
+## Pricing
 
-### Rules
+Every call spends credits from your Scavio plan; `get_usage` shows the
+balance. New accounts get 50 free credits, no card. Plans: https://scavio.dev/pricing
 
-| Rule | Does |
-|:-----|:-----|
-| `scavio-live-data` | Reach for Scavio on time-sensitive questions instead of answering from memory |
+## Support
 
-### MCP
-
-`mcp.json` registers the hosted server at `https://mcp.scavio.dev/mcp`. The
-tool surface is chosen by the `SCAVIO_PLATFORMS` variable - unset gives 106
-tools across 11 platforms, `all` gives 191. See `scavio-setup`.
-
-## Related
-
-The Claude Code plugin lives separately at
-[scavio-ai/scavio-plugins](https://github.com/scavio-ai/scavio-plugins). The two
-share skill content but differ in setup guidance and packaging, so a change to a
-skill here should be mirrored there.
+hello@scavio.dev - docs at https://scavio.dev/docs/mcp - privacy at
+https://scavio.dev/privacy - terms at https://scavio.dev/terms
 
 ## License
 

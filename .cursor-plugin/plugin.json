@@ -1,47 +1,33 @@
 {
-  "$schema": "https://raw.githubusercontent.com/cursor/plugins/main/schemas/plugin.schema.json",
   "name": "scavio",
   "displayName": "Scavio",
-  "version": "0.1.1",
-  "description": "Structured web data for Cursor's agent - one API key, 31 platforms, JSON not HTML: Google, YouTube, TikTok, TikTok Shop, Instagram, Threads, X, LinkedIn, Reddit, Kuaishou, Amazon, Walmart, eBay, Target, Home Depot, Booking.com, Airbnb, Tripadvisor, Yelp, Zillow, Redfin, Indeed, Glassdoor, App Store, Google Play, G2, Capterra, Google Ads, Meta Ads, SEC EDGAR and Companies House - plus extract any URL to markdown.",
+  "version": "0.2.0",
+  "description": "Live web search and page reading for the agent. Google results as structured JSON, any public page as clean markdown, every URL of a site, crawls and batch reads of many pages, and a company's published contact details. Sign in with your Scavio account in the browser; no API key to paste.",
   "author": {
     "name": "Scavio",
-    "url": "https://scavio.dev"
+    "email": "hello@scavio.dev"
   },
   "publisher": "Scavio",
   "homepage": "https://scavio.dev",
   "repository": "https://github.com/scavio-ai/scavio-cursor",
   "license": "MIT",
   "logo": "assets/logo.png",
-  "category": "developer-tools",
+  "category": "research",
   "keywords": [
-    "web scraping",
-    "search api",
-    "structured data",
-    "web data",
+    "web search",
+    "google search",
     "serp",
-    "google",
-    "youtube",
-    "tiktok",
-    "amazon",
-    "reddit",
-    "instagram",
-    "linkedin",
-    "x",
-    "walmart",
-    "ebay",
-    "zillow",
-    "indeed",
-    "glassdoor",
-    "yelp",
-    "app store",
-    "sec edgar",
+    "web page to markdown",
+    "crawl",
+    "sitemap",
+    "documentation lookup",
+    "company contacts",
     "mcp"
   ],
   "tags": [
     "mcp",
     "web-search",
-    "scraping",
-    "data"
+    "research",
+    "markdown"
   ]
 }

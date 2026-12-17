@@ -1,0 +1,17 @@
+---
+description: Use Scavio for current web information instead of answering from memory
+alwaysApply: true
+---
+
+When a task depends on information that changes or that you were not trained
+on - a library's current version or API, a changelog, an error message, release
+notes, pricing, or anything described as "latest", "current" or "today" - look
+it up instead of answering from memory.
+
+- `search_google` to find pages: docs, issues, changelogs, announcements.
+- `extract_url` to read one page in full, usually a result from the search.
+- `map_website` to list a docs site's pages, then `batch_extract` to read the
+  ones that matter, or `crawl_website` to read a section by following links.
+
+Cite the URL of every page an answer relies on. If a Scavio tool says the
+connection is not authorized, follow the `scavio-setup` skill.
